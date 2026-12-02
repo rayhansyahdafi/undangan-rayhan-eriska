@@ -1,0 +1,57 @@
+/* ==========================================================================
+   DESIGN TOKENS — MODERN NUSANTARA HERITAGE (60-30-10)
+   Strict Guardrails:
+   - NO #000000 or #FFFFFF anywhere
+   - NO metallic gradients or neon colors
+   - Editorial high-contrast typography (Cormorant Garamond + Plus Jakarta Sans)
+   ========================================================================== */
+
+:root {
+  /* 60% Canvas: Warm Cotton Paper & subtle parchment backdrop */
+  --paper-canvas: #F7F3EB;
+  --paper-surface-alt: #EFE9DD;
+  --desktop-desk: #E7E0D3;
+
+  /* 30% Ink & Contrast: Deep Sogan / Espresso & Warm Taupe */
+  --ink-primary: #231B15;
+  --ink-secondary: #66584C;
+  --ink-muted: #847568;
+
+  /* 10% Measured Accents (Deep Javanese Emerald / Deep Maroon + Matte Brass) */
+  --accent-emerald: #1D352B;
+  --accent-maroon: #4A1E24;
+  --accent-primary: var(--accent-emerald);
+  --accent-brass: #A6894D;
+  --ink-on-accent: #F7F3EB;
+
+  /* Hairline Borders (no heavy shadows) */
+  --hairline: rgba(35, 27, 21, 0.12);
+  --hairline-strong: rgba(35, 27, 21, 0.24);
+  --brass-hairline: rgba(166, 137, 77, 0.45);
+  --accent-tint: rgba(29, 53, 43, 0.06);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-body: 15px;
+  --line-body: 1.7;
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Layout & Rhythm */
+  --sheet-max-width: 440px;
+  --gutter-x: 28px;
+  --section-py: 68px;
+
+  /* Motion (Organic, calm, non-bouncy) */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 780ms;
+  --duration-curtain: 950ms;
+}
+
+/* Nuansa Maroon Option via config.accentTone === "maroon" */
+[data-accent="maroon"] {
+  --accent-primary: var(--accent-maroon);
+  --accent-tint: rgba(74, 30, 36, 0.06);
+}
