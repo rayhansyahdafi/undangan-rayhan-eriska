@@ -9,7 +9,8 @@ window.UndanganUtils = (function () {
 
   /**
    * Mengambil nama tamu dari query string ?to=Nama+Tamu (atau cadangan ?nama=Nama+Tamu)
-   * menggunakan URLSearchParams dengan fallback aman.
+   * menggunakan URLSearchParams dengan fallback aman, termasuk menangani '&' yang tidak di-encode
+   * pada penulisan link manual seperti ?to=SeptianSahrul&DindaGunawan.
    */
   function getGuestNameFromUrl(fallbackName) {
     const safeFallback =
@@ -18,15 +19,49 @@ window.UndanganUtils = (function () {
         : "Tamu Undangan";
 
     try {
-      const params = new URLSearchParams(window.location.search);
+      const search = window.location.search || "";
+      const params = new URLSearchParams(search);
       const normalize = (val) =>
         String(val || "")
           .replace(/\+/g, " ")
           .replace(/\s+/g, " ")
           .trim();
 
-      const primary = normalize(params.get("to"));
-      const secondary = normalize(params.get("nama"));
+      const decodeSegment = (raw) => {
+        try {
+          return normalize(decodeURIComponent(raw));
+        } catch (_) {
+          return normalize(raw);
+        }
+      };
+
+      const readParamWithUnencodedAmp = (key) => {
+        const rawParts = search.replace(/^\?/, "").split("&");
+        const prefix = key + "=";
+        const collected = [];
+        let capturing = false;
+
+        for (let i = 0; i < rawParts.length; i += 1) {
+          const part = rawParts[i];
+          if (!capturing) {
+            if (part.toLowerCase().startsWith(prefix.toLowerCase())) {
+              capturing = true;
+              const val = decodeSegment(part.slice(prefix.length));
+              if (val) collected.push(val);
+            }
+          } else {
+            if (part.includes("=")) break;
+            const extra = decodeSegment(part);
+            if (extra) collected.push(extra);
+          }
+        }
+
+        if (collected.length > 0) return collected.join(" & ");
+        return normalize(params.get(key));
+      };
+
+      const primary = readParamWithUnencodedAmp("to");
+      const secondary = readParamWithUnencodedAmp("nama");
       return primary || secondary || safeFallback;
     } catch (_) {
       return safeFallback;
