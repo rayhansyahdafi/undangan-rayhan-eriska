@@ -160,6 +160,14 @@
   color: var(--accent-primary);
 }
 
+.opening-guest {
+  margin: 0 auto 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
 .opening-intro {
   margin: 0 auto 38px;
   max-width: 34ch;

@@ -6,13 +6,15 @@
 
 window.UndanganSections = window.UndanganSections || {};
 
-window.UndanganSections.renderCover = function (container, config, onOpen) {
+window.UndanganSections.renderCover = function (container, config, onOpen, guestNameArg) {
+  if (!container) return;
   const { Ornaments, Utils } = {
     Ornaments: window.UndanganOrnaments,
     Utils: window.UndanganUtils,
   };
 
-  const guestName = Utils.getGuestNameFromUrl(config.cover.defaultGuestName);
+  const guestName =
+    guestNameArg || Utils.getGuestNameFromUrl(config.cover.defaultGuestName);
   const brideShort = config.couple.bride.shortName;
   const groomShort = config.couple.groom.shortName;
 

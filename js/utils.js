@@ -8,17 +8,28 @@ window.UndanganUtils = (function () {
   let toastTimer = null;
 
   /**
-   * Mengambil nama tamu dari query string ?to=Nama+Tamu dengan fallback aman.
+   * Mengambil nama tamu dari query string ?to=Nama+Tamu (atau cadangan ?nama=Nama+Tamu)
+   * menggunakan URLSearchParams dengan fallback aman.
    */
   function getGuestNameFromUrl(fallbackName) {
+    const safeFallback =
+      typeof fallbackName === "string" && fallbackName.trim().length > 0
+        ? fallbackName.trim()
+        : "Tamu Undangan";
+
     try {
       const params = new URLSearchParams(window.location.search);
-      const raw = params.get("to");
-      if (!raw) return fallbackName;
-      const cleaned = raw.replace(/\+/g, " ").trim();
-      return cleaned.length > 0 ? cleaned : fallbackName;
+      const normalize = (val) =>
+        String(val || "")
+          .replace(/\+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const primary = normalize(params.get("to"));
+      const secondary = normalize(params.get("nama"));
+      return primary || secondary || safeFallback;
     } catch (_) {
-      return fallbackName;
+      return safeFallback;
     }
   }
 

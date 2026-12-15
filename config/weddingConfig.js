@@ -50,7 +50,7 @@ window.weddingConfig = {
 
   // --------------------------------------------------------------------------
   // 3. SAMPUL & SAPAAN TAMU
-  // Nama tamu otomatis diambil dari parameter URL ?to=Nama+Tamu
+  // Nama tamu otomatis diambil dari parameter URL ?to=Nama+Tamu atau ?nama=Nama+Tamu
   // --------------------------------------------------------------------------
   cover: {
     eyebrow: "Pawiwahan Ageng • Undangan Pernikahan",
@@ -89,7 +89,7 @@ window.weddingConfig = {
     countdownTimezoneLabel: "Waktu Indonesia Barat (WIB)",
     akad: {
       indexLabel: "01",
-      title: "Akad Nikah",
+      title: "Akad Nikah & Acara Resepsi",
       dayDate: "Kamis, 21 Januari 2027",
       time: "08.00 – 10.00 WIB",
       // Ganti dengan nama gedung / kediaman & alamat lengkap di Purbalingga

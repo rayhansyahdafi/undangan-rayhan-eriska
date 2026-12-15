@@ -6,8 +6,12 @@
 
 window.UndanganSections = window.UndanganSections || {};
 
-window.UndanganSections.renderOpening = function (container, config) {
+window.UndanganSections.renderOpening = function (container, config, guestNameArg) {
+  if (!container) return;
   const Ornaments = window.UndanganOrnaments;
+  const Utils = window.UndanganUtils;
+  const guestName =
+    guestNameArg || Utils.getGuestNameFromUrl(config.cover.defaultGuestName);
   const greetingMap = config.opening.greetingByNuansa || {};
   const greeting =
     greetingMap[config.nuansaAdat] ||
@@ -23,6 +27,7 @@ window.UndanganSections.renderOpening = function (container, config) {
         ${Ornaments.createMonogramSvg(config.couple)}
       </div>
       <p class="opening-greeting" id="opening-greeting"></p>
+      <p class="opening-guest">Kepada Yth. <span id="opening-guest-name"></span></p>
       <p class="opening-intro" id="opening-intro"></p>
       <figure class="opening-quote">
         <blockquote id="opening-quote-text"></blockquote>
@@ -32,6 +37,7 @@ window.UndanganSections.renderOpening = function (container, config) {
   `;
 
   container.querySelector("#opening-greeting").textContent = greeting;
+  container.querySelector("#opening-guest-name").textContent = guestName;
   container.querySelector("#opening-intro").textContent = config.opening.introText;
   container.querySelector("#opening-quote-text").textContent =
     config.opening.quoteText;
